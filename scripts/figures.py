@@ -19,16 +19,19 @@ LABEL = {"t_learner": "Two-model (T-learner)", "s_learner": "Single model (S-lea
          "transformed_outcome": "Transformed outcome", "random": "Random targeting"}
 COLOR = {"t_learner": "#1f5f8b", "s_learner": "#c8742f", "transformed_outcome": "#4c8c4a", "random": "#777777",
          "leaky_t_learner_with_exposure": "#b23a48"}
-plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False, "svg.fonttype": "none"})
+plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False, "svg.fonttype": "none",
+                     "font.family": "sans-serif", "font.sans-serif": ["DejaVu Sans"],
+                     "svg.hashsalt": "uplift"})  # deterministic SVG ids
 
 # 1. targeting curve
 fig, ax = plt.subplots(figsize=(7, 4.3))
 for name in ["t_learner", "s_learner", "transformed_outcome", "random"]:
     c = C[name]
-    k = np.array(c["k"]) * 100
-    ax.plot(k, c["incremental_per_1000"], color=COLOR[name], label=LABEL[name], lw=2 if name != "random" else 1.5,
-            ls="-" if name != "random" else "--")
-    ax.fill_between(k, c["inc_lo"], c["inc_hi"], color=COLOR[name], alpha=0.15, lw=0)
+    s = slice(1, None, 2)  # every 2% of budget keeps the figure light; the curves are smooth at this scale
+    k = np.array(c["k"])[s] * 100
+    ax.plot(k, np.array(c["incremental_per_1000"])[s], color=COLOR[name], label=LABEL[name],
+            lw=2 if name != "random" else 1.5, ls="-" if name != "random" else "--")
+    ax.fill_between(k, np.array(c["inc_lo"])[s], np.array(c["inc_hi"])[s], color=COLOR[name], alpha=0.15, lw=0)
 ax.set_xlabel("Budget: share of users targeted, ranked by the policy (%)")
 ax.set_ylabel("Extra visits per 1,000 users")
 ax.set_title("Incremental visits at each budget (test set, 95% intervals)", loc="left")
@@ -61,7 +64,7 @@ ax.plot(L["k_percent"], np.array(L["control_share_leaky"]) * 100, color="#b23a48
 ax.axhline(L["experiment_control_share"] * 100, color="#777", ls="--", lw=1, label="control share in the experiment")
 ax.set_xlabel("Budget: top % of users by the model's score")
 ax.set_ylabel("Control users in the targeted group (%)")
-ax.set_title("A post-treatment feature removes the control group from the top of the ranking", loc="left")
+ax.set_title("A post-treatment feature empties the top of the ranking of control users", loc="left")
 ax.legend(frameon=False)
 fig.tight_layout()
 fig.savefig(OUT / "leakage.svg")

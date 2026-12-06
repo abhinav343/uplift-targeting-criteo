@@ -54,7 +54,7 @@ def main():
     ax.axhline(res["experiment_control_share"] * 100, color="#777", ls="--", lw=1, label="control share in the experiment")
     ax.set_xlabel("Budget: top % of users by the model's score")
     ax.set_ylabel("Control users in the targeted group (%)")
-    ax.set_title("A post-treatment feature removes the control group from the top of the ranking", loc="left")
+    ax.set_title("A post-treatment feature empties the top of the ranking of control users", loc="left")
     ax.legend(frameon=False)
     fig.tight_layout()
     fig.savefig(ROOT / "figures/leakage.svg")

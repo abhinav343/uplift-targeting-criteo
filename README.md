@@ -1,5 +1,7 @@
 # Who benefits from ad targeting? Uplift modelling on a 14-million-user experiment
 
+**Live demo:** [huggingface.co/spaces/Stephen343/uplift-targeting-criteo](https://huggingface.co/spaces/Stephen343/uplift-targeting-criteo) (runs in the browser and reads the stored results in this repository).
+
 Criteo ran a randomised experiment: 85% of users were eligible for ad targeting, 15% were held out. This project asks
 a budget question: **if you can only target a fraction of users, whom should you pick, and how many extra visits does
 that buy compared with picking at random?**

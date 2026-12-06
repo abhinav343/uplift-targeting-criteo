@@ -1,0 +1,17 @@
+[project]
+name = "uplift-targeting"
+version = "0.1.0"
+description = "Who benefits from ad targeting? Uplift modelling on the Criteo randomised experiment, evaluated at fixed budgets"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "pandas>=2", "pyarrow>=14", "scikit-learn>=1.4", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+app = ["gradio>=4"]
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
